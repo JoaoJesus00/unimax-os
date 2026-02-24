@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Sistema de Ocorrências Universitário</h2>
+<p style="text-align:center; color:gray;">
+    Gerencie, acompanhe e resolva ocorrências de forma simples e eficiente.
+</p>
+
+<div style="margin-top:30px;">
+
+    <a href="/operador">
+        <button style="margin-bottom:15px;">Abrir Nova Ocorrência</button>
+    </a>
+
+    <a href="/coordenador">
+        <button style="margin-bottom:15px; background-color:#059669;">
+            Área do Coordenador
+        </button>
+    </a>
+
+    <a href="/consulta">
+        <button style="background-color:#7c3aed;">
+            Consultar Ocorrência
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}
+

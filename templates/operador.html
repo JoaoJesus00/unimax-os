@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Abrir Nova Ocorrência</h2>
+
+<form action="/cadastrar" method="POST" enctype="multipart/form-data">
+    <input type="text" name="id" placeholder="ID da Ocorrência" required>
+    <input type="text" name="setor" placeholder="Setor (Ex: Bloco A)" required>
+    <input type="text" name="operador" placeholder="Nome do Operador" required>
+    <input type="text" name="descricao" placeholder="Descrição do Problema" required>
+    <label>Foto da Ocorrência:</label>
+    <input type="file" name="foto">
+    <button type="submit">Cadastrar Ocorrência</button>
+</form>
+</div>
+
+{% endblock %}

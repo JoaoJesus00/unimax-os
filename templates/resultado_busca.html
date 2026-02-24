@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+{% if ocorrencia %}
+
+    <h2>Status:
+        <span class="{% if ocorrencia.status == 'Fechado' %}status-fechado{% else %}status-aberto{% endif %}">
+            {{ ocorrencia.status }}
+        </span>
+    </h2>
+
+    {% if ocorrencia.status == "Aberto" %}
+        <div class="mensagem-pendente">
+            ⏳ Aguardando análise da coordenação
+        </div>
+    {% endif %}
+    
+    <p><strong>ID:</strong> {{ ocorrencia.id }}</p>
+    <p><strong>Data de Abertura:</strong> {{ ocorrencia.data_abertura }}</p>
+    <p><strong>Setor:</strong> {{ ocorrencia.setor }}</p>
+    <p><strong>Operador:</strong> {{ ocorrencia.operador }}</p>
+    <p><strong>Descrição:</strong> {{ ocorrencia.descricao }}</p>
+    <p><strong>Técnico:</strong> {{ ocorrencia.tecnico }}</p>
+    <p><strong>Ação:</strong> {{ ocorrencia.acao }}</p>
+
+    {% if ocorrencia.status == "Fechado" %}
+        <p><strong>Data de Fechamento:</strong> {{ ocorrencia.data_fechamento }}</p>
+    {% endif %}
+
+    {% if ocorrencia.foto %}
+        <img src="/static/uploads/{{ ocorrencia.foto }}" width="200">
+    {% endif %}
+
+{% else %}
+<h2 class="mensagem-erro">Ocorrência não encontrada</h2>
+<p style="text-align:center;">
+    Verifique se o ID foi digitado corretamente.
+</p>
+{% endif %}
+
+<div style="margin-top:30px; text-align:center;">
+    <a href="/consulta">
+        <button>Voltar</button>
+    </a>
+</div>
+
+{% endblock %}

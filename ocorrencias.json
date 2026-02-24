@@ -1,0 +1,26 @@
+[
+    {
+        "id": "1",
+        "setor": "Bloco A",
+        "operador": "João",
+        "descricao": "Lampada queimada",
+        "status": "Fechado",
+        "tecnico": "Marcos",
+        "acao": "Troca",
+        "foto": "lampada.jpg",
+        "data_abertura": "23/02/2026 21:05",
+        "data_fechamento": "23/02/2026 21:07"
+    },
+    {
+        "id": "2",
+        "setor": "Cantina",
+        "operador": "Jonas",
+        "descricao": "Cadeira quebrada",
+        "status": "Aberto",
+        "tecnico": "",
+        "acao": "",
+        "foto": "cadeira.jpg",
+        "data_abertura": "23/02/2026 21:29",
+        "data_fechamento": ""
+    }
+]

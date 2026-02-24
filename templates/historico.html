@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Histórico de Ocorrências</h2>
+
+<p><strong>Filtro:</strong> {{ filtro }}</p>
+
+{% if ocorrencias %}
+
+<table style="width:100%; border-collapse: collapse; margin-top:20px;">
+    <tr style="background-color:#1f2937; color:white;">
+        <th>ID</th>
+        <th>Setor</th>
+        <th>Status</th>
+        <th>Data Abertura</th>
+        <th>Data Fechamento</th>
+    </tr>
+
+    {% for o in ocorrencias %}
+    <tr style="text-align:center; border-bottom:1px solid #ddd;">
+        <td>{{ o["id"] }}</td>
+        <td>{{ o["setor"] }}</td>
+        <td>
+            <span class="{% if o['status'] == 'Fechado' %}status-fechado{% else %}status-aberto{% endif %}">
+                {{ o["status"] }}
+            </span>
+        </td>
+        <td>{{ o.get("data_abertura", "-") }}</td>
+        <td>{{ o.get("data_fechamento", "-") }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% else %}
+<p>Nenhuma ocorrência encontrada.</p>
+{% endif %}
+
+{% endblock %}

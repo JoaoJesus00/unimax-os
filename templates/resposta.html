@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2 class="mensagem-{{ tipo }}">{{ titulo }}</h2>
+
+<p style="text-align:center; margin-top:20px;">
+    {{ mensagem }}
+</p>
+
+<div style="margin-top:30px; text-align:center;">
+    <a href="{{ voltar }}">
+        <button>Voltar</button>
+    </a>
+</div>
+
+{% endblock %}

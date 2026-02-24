@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Dados da Ocorrência</h2>
+
+<p><strong>ID:</strong> {{ ocorrencia.id }}</p>
+<p><strong>Setor:</strong> {{ ocorrencia.setor }}</p>
+<p><strong>Operador:</strong> {{ ocorrencia.operador }}</p>
+<p><strong>Descrição:</strong> {{ ocorrencia.descricao }}</p>
+
+<p><strong>Status:</strong>
+    <span class="{% if ocorrencia.status == 'Fechado' %}status-fechado{% else %}status-aberto{% endif %}">
+        {{ ocorrencia.status }}
+    </span>
+</p>
+
+{% if ocorrencia.foto %}
+    <img src="/static/uploads/{{ ocorrencia.foto }}" width="200">
+{% endif %}
+
+<hr>
+
+{% if ocorrencia.status == "Aberto" %}
+
+    <h3>Resolver Ocorrência</h3>
+
+    <form action="/fechar" method="POST">
+        <input type="hidden" name="id" value="{{ ocorrencia.id }}">
+        <input type="text" name="tecnico" placeholder="Técnico Responsável" required>
+        <input type="text" name="acao" placeholder="Ação Tomada" required>
+        <button type="submit">Fechar Ocorrência</button>
+    </form>
+
+{% else %}
+
+    <h3 style="color:#16a34a;">Esta ocorrência já foi finalizada.</h3>
+    <p><strong>Técnico:</strong> {{ ocorrencia.tecnico }}</p>
+    <p><strong>Ação:</strong> {{ ocorrencia.acao }}</p>
+
+{% endif %}
+
+<div style="margin-top:20px;">
+    <a href="/coordenador"><button>Voltar</button></a>
+</div>
+
+</div>
+
+{% endblock %}

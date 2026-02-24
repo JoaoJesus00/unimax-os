@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Gerenciar Ocorrência</h2>
+
+<form action="/gerenciar" method="POST">
+    <input type="text" name="id" placeholder="Digite o ID da Ocorrência" required>
+    <button type="submit">Buscar Ocorrência</button>
+</form>
+
+</div>
+
+{% endblock %}
